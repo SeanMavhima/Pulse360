@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pulse360 - AI-powered private digital health companion for young people. Mental health, reproductive health, and inclusive care." />
+  <meta name="theme-color" content="#060912" />
+  <title>Pulse360 - AI Health Companion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="loader" role="status" aria-label="Loading Pulse360">
+    <div class="loader-inner">
+      <div class="loader-orb" aria-hidden="true">
+        <div class="loader-orb-core"></div>
+        <div class="loader-orb-ring r1"></div>
+        <div class="loader-orb-ring r2"></div>
+        <div class="loader-orb-ring r3"></div>
+      </div>
+      <div class="loader-brand">
+        <span class="loader-logo" aria-hidden="true">Pulse360</span>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        <span class="loader-status">Initializing AI Health System...</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursor-trail" aria-hidden="true"></div>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" aria-label="Pulse360 home">
+        <div class="nav-logo-orb" aria-hidden="true"></div>
+        <span>Pulse<span class="logo-accent">360</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="#solution" class="nav-link">Product</a></li>
+        <li><a href="#chatbot" class="nav-link">AI Chat</a></li>
+        <li><a href="#features" class="nav-link">Features</a></li>
+        <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+        <li><a href="#impact" class="nav-link">Impact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#chatbot" class="nav-btn-ghost">Try Demo</a>
+        <a href="#contact" class="nav-btn-primary">
+          <span class="btn-glow" aria-hidden="true"></span>
+          Join Pilot
+        </a>
+      </div>
+
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="hero" id="hero" aria-label="Hero section">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-teal"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge" aria-label="Platform status">
+            <span class="badge-pulse" aria-hidden="true"></span>
+            <span class="badge-text">AI System Active · Serving Rwanda &amp; East Africa</span>
+          </div>
+
+          <h1 class="hero-title" aria-label="Your Private AI Health Companion">
+            <span class="title-line" aria-hidden="true">Your Private</span>
+            <span class="title-line title-gradient" id="hero-typed" aria-hidden="true">AI Health</span>
+            <span class="title-line" aria-hidden="true">Companion</span>
+          </h1>
+          <span class="sr-only">Your Private AI Health Companion</span>
+
+          <p class="hero-subtitle">
+            Safe. Anonymous. Inclusive healthcare support for every young person,
+            no judgment, no barriers, no limits.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#chatbot" class="cta-primary" aria-label="Start AI conversation">
+              <span class="cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              Start AI Conversation
+              <span class="cta-shimmer" aria-hidden="true"></span>
+            </a>
+            <a href="#solution" class="cta-secondary">
+              Explore Pulse360
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <div class="hero-trust" aria-label="Platform credentials">
+            <div class="trust-item">100% Anonymous</div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">AI-Powered</div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">Accessible</div>
+            <div class="trust-divider" aria-hidden="true"></div>
+            <div class="trust-item">Offline Ready</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Pulse360 interface preview">
+          <div class="hero-chat-preview glass-card">
+            <div class="chat-preview-header">
+              <div class="chat-preview-avatar" aria-hidden="true">
+                <div class="avatar-orb-sm"></div>
+              </div>
+              <div>
+                <div class="chat-preview-name">Pulse360 AI</div>
+                <div class="chat-preview-status"><span class="dot-green" aria-hidden="true"></span> Online · Anonymous Mode</div>
+              </div>
+              <div class="chat-preview-badge" aria-label="Secure" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+            </div>
+            <div class="chat-preview-messages" aria-hidden="true">
+              <div class="cprev-msg bot">Hi! I'm here for you. What's on your mind?</div>
+              <div class="cprev-msg user">I've been feeling really anxious lately...</div>
+              <div class="cprev-msg bot">
+                <div class="cprev-typing">
+                  <span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+            <div class="chat-preview-input" aria-hidden="true">
+              <span class="cpi-placeholder">Ask anything privately...</span>
+              <button class="cpi-send" tabindex="-1" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stat-card glass-card sc-1" aria-label="5 million plus youth reached">
+            <div class="sc-num">5M+</div>
+            <div class="sc-label">Youth Reached</div>
+            <div class="sc-sparkline" aria-hidden="true"></div>
+          </div>
+
+          <div class="hero-stat-card glass-card sc-2" aria-label="Zero data stored">
+            <div class="sc-num">0</div>
+            <div class="sc-label">Data Stored</div>
+            <div class="sc-lock" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+          </div>
+
+          <div class="hero-stat-card glass-card sc-3" aria-label="Available twenty four seven">
+            <div class="sc-num">24/7</div>
+            <div class="sc-label">AI Available</div>
+            <div class="sc-pulse" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator" aria-hidden="true">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <section class="stats-ticker" aria-label="Platform statistics">
+      <div class="ticker-track" aria-hidden="true">
+        <div class="ticker-items">
+          <span class="ticker-item"><span class="ticker-num" data-count="12847">0</span> conversations today</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="98">0</span>% satisfaction rate</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="47">0</span> districts reached</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="3">0</span>s average response time</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="100">0</span>% anonymous &amp; private</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="12847">0</span> conversations today</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="98">0</span>% satisfaction rate</span>
+          <span class="ticker-sep">·</span>
+          <span class="ticker-item"><span class="ticker-num" data-count="47">0</span> districts reached</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section problem-section" id="problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-label reveal">The Challenge</div>
+        <h2 class="section-heading reveal" id="problem-title">
+          Young people deserve<br />
+          <span class="text-gradient">better.</span>
+        </h2>
+        <p class="section-desc reveal">
+          Across Africa, millions of youth face life-threatening health challenges.
+          Stigma, poverty, and broken systems keep them from getting help.
+        </p>
+
+        <div class="problem-grid">
+          <div class="problem-card reveal glass-card" tabindex="0">
+            <div class="problem-num" aria-hidden="true">01</div>
+            <div class="problem-icon-wrap" aria-hidden="true">
+              <div class="prob-icon-shape"></div>
+            </div>
+            <h3>The Silence of Stigma</h3>
+            <p>
+              7 in 10 young people in sub-Saharan Africa never seek mental health support
+              due to fear of judgment, community shame, and cultural silence.
+            </p>
+            <div class="problem-stat" aria-label="70 percent of youth never seek help">
+              <div class="pstat-bar"><div class="pstat-fill" style="--fill: 70%"></div></div>
+              <span>70% never seek help</span>
+            </div>
+          </div>
+
+          <div class="problem-card reveal glass-card" tabindex="0">
+            <div class="problem-num" aria-hidden="true">02</div>
+            <div class="problem-icon-wrap" aria-hidden="true">
+              <div class="prob-icon-shape"></div>
+            </div>
+            <h3>Accessibility Walls</h3>
+            <p>
+              Rural youth, those with disabilities, and those with basic-only phones
+              are completely excluded from modern digital health platforms.
+            </p>
+            <div class="problem-stat" aria-label="83 percent lack smartphone access in rural areas">
+              <div class="pstat-bar"><div class="pstat-fill" style="--fill: 83%"></div></div>
+              <span>83% lack smartphone access</span>
+            </div>
+          </div>
+
+          <div class="problem-card reveal glass-card" tabindex="0">
+            <div class="problem-num" aria-hidden="true">03</div>
+            <div class="problem-icon-wrap" aria-hidden="true">
+              <div class="prob-icon-shape"></div>
+            </div>
+            <h3>Dangerous Misinformation</h3>
+            <p>
+              Without trusted, youth-friendly health resources, young people turn to
+              social media myths, causing preventable disease and poor decisions.
+            </p>
+            <div class="problem-stat" aria-label="91 percent get health info from unverified sources">
+              <div class="pstat-bar"><div class="pstat-fill" style="--fill: 91%"></div></div>
+              <span>91% use unverified sources</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section solution-section" id="solution" aria-labelledby="solution-title">
+      <div class="container">
+        <div class="solution-layout">
+          <div class="solution-left">
+            <div class="section-label reveal">The Solution</div>
+            <h2 class="section-heading reveal" id="solution-title">
+              Meet your AI<br />
+              <span class="text-gradient">health companion.</span>
+            </h2>
+            <p class="section-desc reveal">
+              Pulse360 is an emotionally intelligent, privacy-first AI health platform
+              built for every young person, regardless of device, ability, or location.
+            </p>
+
+            <div class="solution-pillars reveal">
+              <div class="pillar-row">
+                <div class="pillar-icon-wrap blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div>
+                  <h4>Clinically-Informed AI</h4>
+                  <p>Responses grounded in WHO guidelines and reviewed by health professionals.</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-icon-wrap purple" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </div>
+                <div>
+                  <h4>Zero-Knowledge Privacy</h4>
+                  <p>No accounts. No tracking. No stored conversations. Ever.</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-icon-wrap teal" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                  <h4>Multi-Modal Access</h4>
+                  <p>Web, WhatsApp, USSD *122#, and voice. Works on any device, anywhere.</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-icon-wrap green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <div>
+                  <h4>Universal Inclusion</h4>
+                  <p>Voice navigation, sign language avatar, screen reader optimized.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-right reveal">
+            <div class="solution-phone-wrap">
+              <div class="solution-phone glass-card" aria-label="Pulse360 mobile interface">
+                <div class="sp-notch" aria-hidden="true"></div>
+                <div class="sp-screen">
+                  <div class="sp-topbar" aria-hidden="true">
+                    <div class="sp-logo">Pulse360</div>
+                    <span class="sp-status">Private</span>
+                  </div>
+                  <div class="sp-body" aria-label="AI conversation preview">
+                    <div class="sp-msg sp-bot">Hey! I'm Pulse360 AI. I'm here for you 24/7. What's on your mind today?</div>
+                    <div class="sp-msg sp-user">I need help understanding HIV prevention</div>
+                    <div class="sp-msg sp-bot">Of course! Here are the most effective prevention methods recognized by WHO...</div>
+                    <div class="sp-msg sp-bot sp-typing-demo" aria-hidden="true"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="sp-input" aria-hidden="true">
+                    <span>Ask anything privately...</span>
+                    <div class="sp-send">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="phone-glow-rings" aria-hidden="true">
+                <div class="pgr"></div>
+                <div class="pgr"></div>
+                <div class="pgr"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section chatbot-section" id="chatbot" aria-labelledby="chatbot-title">
+      <div class="container">
+        <div class="section-label reveal">AI Experience</div>
+        <h2 class="section-heading text-center reveal" id="chatbot-title">
+          Talk to <span class="text-gradient">Pulse360 AI</span>
+        </h2>
+        <p class="section-desc text-center reveal">
+          A demo of our AI health assistant. In production, responses are generated by our
+          health-trained model. Every conversation is 100% private.
+        </p>
+
+        <div class="chatbot-frame reveal">
+          <div class="ai-brain-panel" aria-hidden="true">
+            <canvas id="brain-canvas"></canvas>
+            <div class="brain-status">
+              <div class="brain-status-dot"></div>
+              <span id="brain-status-text">AI Ready</span>
+            </div>
+            <div class="brain-metrics">
+              <div class="bm-item">
+                <span class="bm-label">Confidence</span>
+                <div class="bm-bar"><div class="bm-fill" id="conf-fill" style="width:92%"></div></div>
+                <span class="bm-val" id="conf-val">92%</span>
+              </div>
+              <div class="bm-item">
+                <span class="bm-label">Privacy</span>
+                <div class="bm-bar"><div class="bm-fill" style="width:100%;background:var(--green)"></div></div>
+                <span class="bm-val" style="color:var(--green)">100%</span>
+              </div>
+              <div class="bm-item">
+                <span class="bm-label">Tone</span>
+                <div class="bm-bar"><div class="bm-fill" id="tone-fill" style="width:78%;background:var(--teal)"></div></div>
+                <span class="bm-val" id="tone-val">Warm</span>
+              </div>
+            </div>
+            <div class="ai-model-tag">Pulse360 Health AI v2.1</div>
+          </div>
+
+          <div class="chatbot-ui" role="region" aria-label="Pulse360 AI chatbot">
+            <div class="chat-header">
+              <div class="chat-ai-avatar" aria-hidden="true">
+                <div class="ai-avatar-orb"></div>
+                <div class="ai-avatar-rings">
+                  <div class="aar"></div><div class="aar"></div>
+                </div>
+              </div>
+              <div class="chat-ai-info">
+                <div class="chat-ai-name">Pulse360 AI</div>
+                <div class="chat-ai-sub">
+                  <span class="ai-listening" id="ai-listening-indicator" aria-live="polite">
+                    <span class="al-dot" aria-hidden="true"></span>
+                    <span id="ai-status-text">Anonymous · Secure · Empathetic</span>
+                  </span>
+                </div>
+              </div>
+              <div class="chat-header-actions">
+                <button class="chat-hbtn" id="clear-btn" aria-label="Clear conversation" title="Clear">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Chat conversation">
+              <div class="chat-day-divider" aria-hidden="true">
+                <span>Today · Private Session</span>
+              </div>
+              <div class="chat-msg bot" role="article" aria-label="Pulse360 AI message">
+                <div class="msg-avatar" aria-hidden="true"><div class="msg-av-orb"></div></div>
+                <div class="msg-body">
+                  <div class="msg-bubble">
+                    Hello, I'm Pulse360 AI.<br/><br/>
+                    This is a safe, completely anonymous space. I'm here to help with
+                    mental health, HIV prevention, reproductive health, and more.<br/><br/>
+                    <strong>What would you like to talk about?</strong>
+                  </div>
+                  <div class="msg-meta">
+                    <span class="msg-emotion-tag">Welcoming</span>
+                    <span class="msg-time">Now</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-suggestions" id="chat-suggestions" aria-label="Suggested conversation starters">
+              <div class="sug-scroll" role="group" aria-label="Quick question buttons">
+                <button class="sug-chip" data-msg="I've been feeling really anxious and overwhelmed lately" aria-label="Ask about anxiety">I feel anxious</button>
+                <button class="sug-chip" data-msg="How can I prevent HIV?" aria-label="Ask about HIV prevention">HIV prevention</button>
+                <button class="sug-chip" data-msg="I need help with my menstrual health" aria-label="Ask about menstrual health">Menstrual health</button>
+                <button class="sug-chip" data-msg="I think I might be depressed" aria-label="Ask about depression">Depression help</button>
+                <button class="sug-chip" data-msg="What are signs of an STI?" aria-label="Ask about STIs">STI symptoms</button>
+                <button class="sug-chip" data-msg="I need emergency mental health support" aria-label="Emergency help">Emergency help</button>
+              </div>
+            </div>
+
+            <form class="chat-input-bar" id="chat-form" aria-label="Send a message to Pulse360 AI">
+              <button type="button" class="chat-voice-btn" id="voice-btn" aria-label="Voice input" title="Speak your question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input-field"
+                placeholder="Ask anything, 100% private and anonymous..."
+                autocomplete="off"
+                aria-label="Type your health question"
+                maxlength="500"
+              />
+              <button type="submit" class="chat-send-btn" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </form>
+
+            <div class="chat-disclaimer" role="note">
+              Fully anonymous · Not a substitute for emergency care · If in crisis, call emergency services
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-label reveal text-center">Capabilities</div>
+        <h2 class="section-heading text-center reveal" id="features-title">
+          Built for <span class="text-gradient">everyone.</span>
+        </h2>
+        <p class="section-desc text-center reveal">
+          Ten powerful health tools, one compassionate AI platform.
+        </p>
+
+        <div class="features-grid" role="list">
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="AI Mental Health Assistant">
+            <div class="feat-icon-wrap" style="--ic: #4f8ef5" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>AI Mental Health Assistant</h3>
+            <p>Evidence-based emotional support, mood analysis, and coping strategy recommendations.</p>
+            <div class="feat-tag">GPT-4 Powered</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="Anonymous Health Q&A">
+            <div class="feat-icon-wrap" style="--ic: #8b5cf6" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Anonymous Health Q&amp;A</h3>
+            <p>Ask anything without creating an account. Zero data stored. Complete anonymity guaranteed.</p>
+            <div class="feat-tag">Zero-Knowledge</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="Voice Emotion Detection">
+            <div class="feat-icon-wrap" style="--ic: #00d4c8" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </div>
+            <h3>Voice Emotion Detection</h3>
+            <p>AI analyzes vocal tone to detect stress, anxiety, and emotional state for better personalized responses.</p>
+            <div class="feat-tag">Real-time AI</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="GPS Clinic Finder">
+            <div class="feat-icon-wrap" style="--ic: #10b981" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>GPS Clinic Finder</h3>
+            <p>Real-time GPS mapping to find the nearest health clinics, pharmacies, and counseling centers.</p>
+            <div class="feat-tag">Live GPS</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="WhatsApp Health Bot">
+            <div class="feat-icon-wrap" style="--ic: #25d366" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </div>
+            <h3>WhatsApp Health Bot</h3>
+            <p>Full Pulse360 AI functionality inside WhatsApp, the platform 2 billion people already trust.</p>
+            <div class="feat-tag">WhatsApp API</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="USSD Healthcare Access">
+            <div class="feat-icon-wrap" style="--ic: #f59e0b" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>USSD Healthcare (*122#)</h3>
+            <p>No smartphone or internet needed. Dial *122# on any basic phone for immediate health access.</p>
+            <div class="feat-tag">Any Phone</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="HIV Prevention Tools">
+            <div class="feat-icon-wrap" style="--ic: #ef4444" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>HIV Prevention Tools</h3>
+            <p>Comprehensive HIV/STI education, risk assessment tools, PrEP information, and testing location finder.</p>
+            <div class="feat-tag">WHO Aligned</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="Menstrual Health Tracker">
+            <div class="feat-icon-wrap" style="--ic: #ec4899" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
+            <h3>Menstrual Health Tracker</h3>
+            <p>Cycle tracking, symptom logging, health insights, and personalized wellness recommendations.</p>
+            <div class="feat-tag">AI Insights</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="Emergency Support System">
+            <div class="feat-icon-wrap" style="--ic: #f97316" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <h3>Emergency Support</h3>
+            <p>Immediate crisis intervention, suicide prevention resources, and real-time connection to emergency services.</p>
+            <div class="feat-tag">24/7 Crisis</div>
+          </div>
+
+          <div class="feat-card glass-card reveal" role="listitem" tabindex="0" aria-label="Digital Counseling">
+            <div class="feat-icon-wrap" style="--ic: #6366f1" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Digital Counseling</h3>
+            <p>AI-facilitated connection to vetted counselors for ongoing mental health support and therapy sessions.</p>
+            <div class="feat-tag">Pro Network</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="container">
+        <div class="section-label reveal text-center">Your Health Hub</div>
+        <h2 class="section-heading text-center reveal" id="dashboard-title">
+          AI-powered <span class="text-gradient">wellness dashboard.</span>
+        </h2>
+        <p class="section-desc text-center reveal">
+          A private, intelligent health command center, visualizing your wellness journey.
+        </p>
+
+        <div class="dashboard-frame glass-card reveal" aria-label="Pulse360 health dashboard interface">
+          <div class="dash-sidebar" aria-label="Dashboard navigation">
+            <div class="dash-sidebar-logo" aria-hidden="true">
+              <div class="dsl-orb"></div>
+              <span>Pulse360</span>
+            </div>
+            <nav class="dash-nav" aria-label="Dashboard sections">
+              <div class="dash-nav-item active" aria-current="page">Overview</div>
+              <div class="dash-nav-item">Mental Health</div>
+              <div class="dash-nav-item">Reproductive</div>
+              <div class="dash-nav-item">AI Chat</div>
+              <div class="dash-nav-item">Clinics</div>
+              <div class="dash-nav-item">Settings</div>
+            </nav>
+            <div class="dash-sidebar-badge" aria-label="Privacy status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Anonymous Mode</span>
+            </div>
+          </div>
+
+          <div class="dash-main" aria-label="Dashboard main content">
+            <div class="dash-topbar" aria-label="Dashboard header">
+              <div>
+                <div class="dash-greeting">Good evening</div>
+                <div class="dash-subgreet">Your wellness data is private and never stored.</div>
+              </div>
+              <div class="dash-topbar-right" aria-hidden="true">
+                <div class="dash-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" placeholder="Search health topics..." aria-label="Search health topics" />
+                </div>
+                <div class="dash-ai-pill">
+                  <div class="dap-dot" aria-hidden="true"></div>
+                  AI Active
+                </div>
+              </div>
+            </div>
+
+            <div class="dash-content">
+              <div class="dash-card dash-wellness glass-card" aria-label="Wellness score">
+                <div class="dcard-label">Wellness Score</div>
+                <div class="wellness-ring" aria-label="78 out of 100 wellness score">
+                  <svg viewBox="0 0 100 100" class="ring-svg" aria-hidden="true">
+                    <circle cx="50" cy="50" r="40" class="ring-bg"/>
+                    <circle cx="50" cy="50" r="40" class="ring-progress" id="wellness-ring" style="--progress: 78"/>
+                  </svg>
+                  <div class="ring-center">
+                    <span class="ring-num">78</span>
+                    <span class="ring-unit">/ 100</span>
+                  </div>
+                </div>
+                <div class="wellness-label">Good</div>
+              </div>
+
+              <div class="dash-card dash-mood glass-card" aria-label="Weekly mood tracking">
+                <div class="dcard-label">7-Day Mood</div>
+                <div class="mood-chart" aria-hidden="true">
+                  <div class="mc-bars">
+                    <div class="mc-bar" style="--h: 45%" title="Monday"></div>
+                    <div class="mc-bar" style="--h: 62%" title="Tuesday"></div>
+                    <div class="mc-bar" style="--h: 38%" title="Wednesday"></div>
+                    <div class="mc-bar" style="--h: 71%" title="Thursday"></div>
+                    <div class="mc-bar" style="--h: 55%" title="Friday"></div>
+                    <div class="mc-bar active" style="--h: 80%" title="Saturday"></div>
+                    <div class="mc-bar" style="--h: 68%" title="Sunday"></div>
+                  </div>
+                  <div class="mc-labels">
+                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                  </div>
+                </div>
+                <div class="mood-trend" aria-label="Mood trending up 12 percent">+12% this week</div>
+              </div>
+
+              <div class="dash-card dash-insights glass-card" aria-label="AI health insights">
+                <div class="dcard-label">AI Insights</div>
+                <div class="insight-list" role="list">
+                  <div class="insight-item" role="listitem">
+                    <div class="ii-dot ii-dot--blue" aria-hidden="true"></div>
+                    <div>
+                      <div class="ii-title">Sleep quality improving</div>
+                      <div class="ii-desc">Based on mood patterns</div>
+                    </div>
+                    <span class="ii-badge good">Good</span>
+                  </div>
+                  <div class="insight-item" role="listitem">
+                    <div class="ii-dot ii-dot--orange" aria-hidden="true"></div>
+                    <div>
+                      <div class="ii-title">Anxiety signals detected</div>
+                      <div class="ii-desc">3 sessions this week</div>
+                    </div>
+                    <span class="ii-badge warn">Watch</span>
+                  </div>
+                  <div class="insight-item" role="listitem">
+                    <div class="ii-dot ii-dot--teal" aria-hidden="true"></div>
+                    <div>
+                      <div class="ii-title">Cycle tracking active</div>
+                      <div class="ii-desc">Day 14 of 28</div>
+                    </div>
+                    <span class="ii-badge good">On track</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card dash-quick glass-card" aria-label="Quick actions">
+                <div class="dcard-label">Quick Access</div>
+                <div class="quick-actions" role="list">
+                  <div class="qa-btn" role="listitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Chat AI</span>
+                  </div>
+                  <div class="qa-btn" role="listitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Find Clinic</span>
+                  </div>
+                  <div class="qa-btn" role="listitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    <span>Emergency</span>
+                  </div>
+                  <div class="qa-btn" role="listitem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Resources</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card dash-stats glass-card" aria-label="Health statistics">
+                <div class="dcard-label">Health Stats</div>
+                <div class="hstats-grid">
+                  <div class="hstat" aria-label="12 AI chat sessions">
+                    <div class="hstat-num">12</div>
+                    <div class="hstat-label">AI Sessions</div>
+                  </div>
+                  <div class="hstat" aria-label="4 resources saved">
+                    <div class="hstat-num">4</div>
+                    <div class="hstat-label">Saved Resources</div>
+                  </div>
+                  <div class="hstat" aria-label="2 clinics found">
+                    <div class="hstat-num">2</div>
+                    <div class="hstat-label">Clinics Found</div>
+                  </div>
+                  <div class="hstat" aria-label="21 day streak">
+                    <div class="hstat-num">21</div>
+                    <div class="hstat-label">Day Streak</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dash-card dash-clinic glass-card" aria-label="Nearest clinic recommendation">
+                <div class="dcard-label">Nearest Clinic</div>
+                <div class="clinic-card" aria-label="CHUK Hospital, 2.3 km away">
+                  <div class="clinic-map-thumb" aria-hidden="true">
+                    <div class="cmt-pin"></div>
+                  </div>
+                  <div class="clinic-info">
+                    <div class="clinic-name">CHUK Hospital</div>
+                    <div class="clinic-dist">2.3 km · Open Now</div>
+                    <div class="clinic-services">Mental Health · HIV Testing</div>
+                  </div>
+                  <button class="clinic-go" aria-label="Get directions to CHUK Hospital">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section a11y-section" id="accessibility" aria-labelledby="a11y-title">
+      <div class="container">
+        <div class="section-label reveal text-center">Universal Access</div>
+        <h2 class="section-heading text-center reveal" id="a11y-title">
+          Built for <span class="text-gradient">every ability.</span>
+        </h2>
+        <p class="section-desc text-center reveal">
+          Accessibility is not a feature at Pulse360. It is the foundation.
+          Every interaction is designed to be inclusive by default.
+        </p>
+
+        <div class="a11y-showcase reveal">
+          <div class="a11y-features-list" role="list">
+            <div class="a11y-feat" role="listitem" tabindex="0">
+              <div class="af-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </div>
+              <div class="af-body">
+                <h3>Voice Navigation AI</h3>
+                <p>Navigate and interact with the entire platform by voice. Ask health questions out loud and hear personalized responses.</p>
+                <div class="af-demo" aria-hidden="true">
+                  <div class="af-voice-waves">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <span class="af-listening">AI Listening...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="a11y-feat" role="listitem" tabindex="0">
+              <div class="af-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="af-body">
+                <h3>Eye Tracking Control</h3>
+                <p>Experimental eye-gaze navigation allows users with severe motor impairments to use Pulse360 completely hands-free.</p>
+                <div class="af-demo" aria-hidden="true">
+                  <div class="af-eye-demo">
+                    <div class="aed-eye">
+                      <div class="aed-pupil"></div>
+                    </div>
+                    <span>Tracking...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="a11y-feat" role="listitem" tabindex="0">
+              <div class="af-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="af-body">
+                <h3>Sign Language Avatar</h3>
+                <p>An animated avatar delivers all health information in sign language for deaf and hard-of-hearing users.</p>
+                <div class="af-demo" aria-hidden="true">
+                  <div class="af-sign-avatar">
+                    <div class="asa-head"></div>
+                    <div class="asa-body"></div>
+                    <div class="asa-hand asa-l"></div>
+                    <div class="asa-hand asa-r"></div>
+                  </div>
+                  <span>Signing live...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="a11y-feat" role="listitem" tabindex="0">
+              <div class="af-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <div class="af-body">
+                <h3>Screen Reader Optimized</h3>
+                <p>Complete ARIA labeling, semantic HTML5, and logical focus order, fully tested with NVDA, VoiceOver, and TalkBack.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="a11y-panel glass-card" aria-label="Accessibility control panel">
+            <div class="ap-header">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07M4.93 19.07a10 10 0 0 1 0-14.14M8.46 15.54a5 5 0 0 1 0-7.07"/></svg>
+              <strong>Accessibility Panel</strong>
+              <span class="ap-ver">v2.1</span>
+            </div>
+            <div class="ap-body">
+              <div class="ap-section-title">Visual</div>
+              <div class="ap-toggles">
+                <div class="ap-toggle-row">
+                  <span>High Contrast</span>
+                  <button class="toggle-pill" role="switch" aria-checked="false" aria-label="Toggle high contrast" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+                <div class="ap-toggle-row">
+                  <span>Large Text</span>
+                  <button class="toggle-pill active" role="switch" aria-checked="true" aria-label="Toggle large text" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+                <div class="ap-toggle-row">
+                  <span>Reduce Motion</span>
+                  <button class="toggle-pill" role="switch" aria-checked="false" aria-label="Toggle reduce motion" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="ap-section-title">Interaction</div>
+              <div class="ap-toggles">
+                <div class="ap-toggle-row">
+                  <span>Voice Control</span>
+                  <button class="toggle-pill active" role="switch" aria-checked="true" aria-label="Toggle voice control" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+                <div class="ap-toggle-row">
+                  <span>Sign Language</span>
+                  <button class="toggle-pill" role="switch" aria-checked="false" aria-label="Toggle sign language" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+                <div class="ap-toggle-row">
+                  <span>Eye Tracking</span>
+                  <button class="toggle-pill" role="switch" aria-checked="false" aria-label="Toggle eye tracking" data-toggle>
+                    <span class="tp-thumb"></span>
+                  </button>
+                </div>
+              </div>
+              <div class="ap-voice-vis" aria-hidden="true">
+                <div class="apvv-bars">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+                <span class="apvv-label">Voice Active</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platform-section" id="platform" aria-labelledby="platform-title">
+      <div class="container">
+        <div class="section-label reveal text-center">Multi-Platform</div>
+        <h2 class="section-heading text-center reveal" id="platform-title">
+          Reach you <span class="text-gradient">anywhere.</span>
+        </h2>
+        <p class="section-desc text-center reveal">
+          No smartphone? No internet? No problem. Pulse360 meets every user where they are.
+        </p>
+
+        <div class="platforms-grid">
+          <div class="platform-card glass-card reveal" aria-label="Web Platform">
+            <div class="plat-icon plat-icon--web" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Web Platform</h3>
+            <p>Full-featured browser experience with all AI tools, dashboard, and health resources.</p>
+            <div class="plat-specs" aria-label="Works on smartphones, tablets, and desktop">
+              <span>Smartphone</span>
+              <span>Tablet</span>
+              <span>Desktop</span>
+            </div>
+            <a href="#chatbot" class="plat-cta">Try It &rarr;</a>
+          </div>
+
+          <div class="platform-card glass-card platform-featured reveal" aria-label="WhatsApp Platform">
+            <div class="plat-featured-badge" aria-hidden="true">Most Used</div>
+            <div class="plat-icon plat-icon--wa" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="white" width="24" height="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+            </div>
+            <h3>WhatsApp Bot</h3>
+            <p>Full AI health support directly inside WhatsApp. No app download required.</p>
+            <div class="wa-preview" aria-label="WhatsApp chat preview" role="img">
+              <div class="wap-msg wap-in">How do I get PrEP?</div>
+              <div class="wap-msg wap-out"><span class="wap-av" aria-hidden="true">P</span>PrEP is available free at health centers. Here's how...</div>
+              <div class="wap-msg wap-in">Thank you so much!</div>
+            </div>
+            <div class="plat-specs" aria-label="Works on any phone with low data">
+              <span>Any Phone</span>
+              <span>Low Data</span>
+            </div>
+          </div>
+
+          <div class="platform-card glass-card reveal" aria-label="USSD Platform">
+            <div class="plat-icon plat-icon--ussd" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" width="24" height="24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            </div>
+            <h3>USSD *122#</h3>
+            <p>Works on the most basic phones with zero internet. Just dial and access health menus instantly.</p>
+            <div class="ussd-display" aria-label="USSD menu interface" role="img">
+              <div class="ud-screen">
+                <div class="ud-title">Pulse360 Health</div>
+                <div class="ud-menu" role="list">
+                  <div role="listitem">1. Mental Health</div>
+                  <div role="listitem">2. HIV Prevention</div>
+                  <div role="listitem">3. Find Clinic</div>
+                  <div role="listitem">4. Emergency</div>
+                </div>
+                <div class="ud-input">Enter: <span class="ud-cursor">_</span></div>
+              </div>
+            </div>
+            <div class="plat-specs" aria-label="No internet required, works on any basic phone">
+              <span>No Internet</span>
+              <span>Basic Phone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section impact-section" id="impact" aria-labelledby="impact-title">
+      <div class="impact-bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-label reveal text-center light">Global Impact</div>
+        <h2 class="section-heading text-center reveal light" id="impact-title">
+          Changing lives across<br /><span class="text-gradient-light">Africa.</span>
+        </h2>
+
+        <div class="impact-stats-row" role="list">
+          <div class="impact-stat reveal" role="listitem">
+            <div class="istat-num" aria-label="Over 5 million target users">5M+</div>
+            <div class="istat-label">Target Youth</div>
+            <div class="istat-sub">Aged 15-35 in East Africa</div>
+          </div>
+          <div class="impact-stat reveal" role="listitem">
+            <div class="istat-num" aria-label="7 countries">7</div>
+            <div class="istat-label">Countries</div>
+            <div class="istat-sub">Starting with Rwanda</div>
+          </div>
+          <div class="impact-stat reveal" role="listitem">
+            <div class="istat-num" aria-label="Zero cost to access">Free</div>
+            <div class="istat-label">Access Cost</div>
+            <div class="istat-sub">For all users</div>
+          </div>
+          <div class="impact-stat reveal" role="listitem">
+            <div class="istat-num" aria-label="3 United Nations Sustainable Development Goals">3 SDGs</div>
+            <div class="istat-label">UN Goals Met</div>
+            <div class="istat-sub">SDG 3, 4, 10</div>
+          </div>
+        </div>
+
+        <div class="testimonials-wrap" aria-label="User testimonials">
+          <div class="testimonials-track" id="testimonials-track" aria-live="polite">
+            <div class="testimonial-card glass-card-light" role="article" aria-label="Testimonial from Amina, 22, Kigali">
+              <div class="test-stars" aria-label="5 star rating" aria-hidden="true">★★★★★</div>
+              <p class="test-quote">"Pulse360 gave me the courage to finally talk about my anxiety. I never thought I could find a safe space like this, anonymous, no judgment, just support."</p>
+              <div class="test-author">
+                <div class="test-avatar" aria-hidden="true">A</div>
+                <div>
+                  <div class="test-name">Amina, 22</div>
+                  <div class="test-loc">Kigali, Rwanda</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card glass-card-light" role="article" aria-label="Testimonial from James, 19, Kampala">
+              <div class="test-stars" aria-label="5 star rating" aria-hidden="true">★★★★★</div>
+              <p class="test-quote">"I used the USSD service because I couldn't afford data. It saved my life. I found a free HIV testing center near me in minutes."</p>
+              <div class="test-author">
+                <div class="test-avatar" aria-hidden="true">J</div>
+                <div>
+                  <div class="test-name">James, 19</div>
+                  <div class="test-loc">Kampala, Uganda</div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card glass-card-light" role="article" aria-label="Testimonial from Grace, 24, Nairobi">
+              <div class="test-stars" aria-label="5 star rating" aria-hidden="true">★★★★★</div>
+              <p class="test-quote">"The menstrual health tracker and AI chat completely changed how I understand my body. This is the tool I wish I had at 16."</p>
+              <div class="test-author">
+                <div class="test-avatar" aria-hidden="true">G</div>
+                <div>
+                  <div class="test-name">Grace, 24</div>
+                  <div class="test-loc">Nairobi, Kenya</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-nav" aria-label="Testimonial navigation">
+            <button class="tn-btn" id="test-prev" aria-label="Previous testimonial">&#8249;</button>
+            <div class="tn-dots" id="tn-dots" role="tablist" aria-label="Testimonial indicators">
+              <button class="tn-dot active" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
+              <button class="tn-dot" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
+              <button class="tn-dot" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
+            </div>
+            <button class="tn-btn" id="test-next" aria-label="Next testimonial">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-left reveal">
+            <div class="section-label">Get Involved</div>
+            <h2 class="section-heading" id="contact-title">
+              Join the <span class="text-gradient">revolution.</span>
+            </h2>
+            <p class="section-desc">
+              Be part of the platform making healthcare accessible, private, and inclusive
+              for millions of young people.
+            </p>
+            <div class="contact-options" role="list">
+              <div class="co-item" role="listitem">
+                <div class="co-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <div>
+                  <h4>Join Pilot Testing</h4>
+                  <p>Shape Pulse360 with your feedback. First 1,000 users get lifetime premium access.</p>
+                </div>
+              </div>
+              <div class="co-item" role="listitem">
+                <div class="co-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <h4>Partner with Us</h4>
+                  <p>NGOs, governments, and healthcare organizations. Let's scale impact together.</p>
+                </div>
+              </div>
+              <div class="co-item" role="listitem">
+                <div class="co-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div>
+                  <h4>Invest in the Vision</h4>
+                  <p>We're raising a seed round to reach 5M+ youth across East Africa.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-right reveal">
+            <div class="contact-form-card glass-card" aria-label="Contact form">
+              <div class="cfc-tabs" role="tablist" aria-label="Contact type">
+                <button class="cfc-tab active" role="tab" aria-selected="true" data-ctab="pilot">Join Pilot</button>
+                <button class="cfc-tab" role="tab" aria-selected="false" data-ctab="partner">Partner</button>
+                <button class="cfc-tab" role="tab" aria-selected="false" data-ctab="invest">Invest</button>
+              </div>
+              <form id="contact-form" novalidate aria-label="Get in touch with Pulse360">
+                <div class="cf-group">
+                  <label for="cf-name">Full Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cf-name" name="name" placeholder="Your full name" required aria-required="true" autocomplete="name" />
+                  <span class="cf-err" id="cf-name-err" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="cf-group">
+                  <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="cf-email" name="email" placeholder="your@email.com" required aria-required="true" autocomplete="email" />
+                  <span class="cf-err" id="cf-email-err" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="cf-group">
+                  <label for="cf-role">I am a...</label>
+                  <select id="cf-role" name="role" aria-label="Select your role">
+                    <option value="">Select your role</option>
+                    <option>Young Person (15-35)</option>
+                    <option>Healthcare Professional</option>
+                    <option>NGO / Organization</option>
+                    <option>Government Official</option>
+                    <option>Investor / VC</option>
+                    <option>Educator / Researcher</option>
+                  </select>
+                </div>
+                <div class="cf-group">
+                  <label for="cf-msg">Message <span aria-hidden="true">*</span></label>
+                  <textarea id="cf-msg" name="message" rows="4" placeholder="Tell us how you'd like to get involved..." required aria-required="true"></textarea>
+                  <span class="cf-err" id="cf-msg-err" role="alert" aria-live="polite"></span>
+                </div>
+                <div class="cf-privacy">
+                  <input type="checkbox" id="cf-priv" required />
+                  <label for="cf-priv">I agree my data is kept private and used only to respond to my inquiry.</label>
+                </div>
+                <button type="submit" class="cf-submit" id="cf-submit" aria-label="Send message">
+                  <span id="cf-submit-text">Send Message</span>
+                  <div id="cf-loading" class="cf-loading-dots" hidden aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
+                </button>
+                <div id="cf-success" class="cf-success" hidden role="status" aria-live="polite">
+                  Message sent. We'll respond within 24 hours.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo" aria-label="Site footer">
+    <div class="footer-glow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo" aria-label="Pulse360 home">
+            <div class="fl-orb" aria-hidden="true"></div>
+            Pulse<span>360</span>
+          </a>
+          <p>AI-powered health companion for every young person. Safe, anonymous, inclusive.</p>
+          <div class="footer-socials" aria-label="Social media">
+            <a href="#" aria-label="Twitter" class="fsoc">X</a>
+            <a href="#" aria-label="LinkedIn" class="fsoc">in</a>
+            <a href="#" aria-label="Instagram" class="fsoc">IG</a>
+            <a href="#" aria-label="WhatsApp" class="fsoc">WA</a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="fn-col">
+            <h4>Platform</h4>
+            <ul role="list">
+              <li><a href="#chatbot">AI Chat</a></li>
+              <li><a href="#dashboard">Dashboard</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#accessibility">Accessibility</a></li>
+            </ul>
+          </div>
+          <div class="fn-col">
+            <h4>Health Topics</h4>
+            <ul role="list">
+              <li><a href="#chatbot">Mental Health</a></li>
+              <li><a href="#chatbot">HIV Prevention</a></li>
+              <li><a href="#chatbot">Menstrual Health</a></li>
+              <li><a href="#chatbot">Reproductive Health</a></li>
+            </ul>
+          </div>
+          <div class="fn-col">
+            <h4>Partners</h4>
+            <ul role="list">
+              <li><a href="#contact">NGOs</a></li>
+              <li><a href="#contact">Governments</a></li>
+              <li><a href="#contact">Investors</a></li>
+              <li><a href="#contact">Accelerators</a></li>
+            </ul>
+          </div>
+          <div class="fn-col">
+            <h4>Access</h4>
+            <ul role="list">
+              <li><a href="#platform">Web App</a></li>
+              <li><a href="#platform">WhatsApp</a></li>
+              <li><a href="#platform">USSD *122#</a></li>
+              <li><a href="#contact">API Access</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Pulse360. Transforming youth health across Africa.</p>
+        <div class="fb-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Accessibility</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="a11y-fab" id="a11y-fab" aria-label="Accessibility options" title="Accessibility">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8" r="2" fill="currentColor"/><path d="M12 12v6M8 14h8"/></svg>
+  </button>
+
+  <button class="back-top" id="back-top" aria-label="Back to top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

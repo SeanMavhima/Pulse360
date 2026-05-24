@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Select-String -Path 'c:\\\\Users\\\\endle\\\\Documents\\\\PROJECTS\\\\Project\\\\script.js' -Pattern '[^\\\\x00-\\\\x7F]' | Select-Object -First 20\")",
+      "Bash(powershell -Command \"Select-String -Path 'c:\\\\Users\\\\endle\\\\Documents\\\\PROJECTS\\\\Project\\\\script.js' -Pattern '[\\\\uD83C-\\\\uD83E][\\\\uDC00-\\\\uDFFF]|[☀-➿]|[ἰ0-ᾟF]' | Select-Object -First 20\")"
+    ]
+  }
+}
